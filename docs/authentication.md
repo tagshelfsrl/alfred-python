@@ -77,7 +77,8 @@ What the client does:
 
 - It requests a token lazily, on the first request, with `POST /token` (form-encoded `grant_type=password`, `username`, `password`), and keeps the token in memory.
 - When a request is answered with `401 Unauthorized`, it discards the token, fetches a new one and resends that request once. What you get when that fails too is described in [errors.md](errors.md).
-- Alfred's public documentation says tokens typically expire after one month, so most scripts fetch a single token. The SDK does not read the expiry: it fetches a new token only after a `401`.
+- Tokens are short-lived: Alfred reports each token's lifetime in the `expires_in` field of the token response. The SDK does not read it; it fetches a new token only after a `401`, so a long-running script keeps working without any action from you.
+- The SDK has no option for a one-time code. An account that signs in with two-factor authentication cannot get a token from the SDK, and a code works only once, so the SDK could not sign in again with it anyway. For such an account, use an API key.
 
 ## HMAC
 
